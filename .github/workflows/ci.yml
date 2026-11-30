@@ -30,10 +30,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build g++ python3 \
-            qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
-            libqt6sql6-sqlite appstream desktop-file-utils clang-format
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              cmake ninja-build g++ python3 \
+              qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
+              libqt6sql6-sqlite appstream desktop-file-utils clang-format && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Check formatting
         run: |
@@ -94,10 +100,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build g++ python3 \
-            qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
-            libqt6sql6-sqlite
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              cmake ninja-build g++ python3 \
+              qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
+              libqt6sql6-sqlite && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Configure
         run: >
@@ -229,10 +241,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential clang cmake ninja-build python3 \
-            qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
-            libqt6sql6-sqlite
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              build-essential clang cmake ninja-build python3 \
+              qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
+              libqt6sql6-sqlite && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Configure
         run: |
@@ -260,10 +278,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build python3 clang-tidy \
-            qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
-            libqt6sql6-sqlite
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              build-essential cmake ninja-build python3 clang-tidy \
+              qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
+              libqt6sql6-sqlite && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Configure for clang-tidy
         run: |
@@ -327,10 +351,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build python3 curl \
-            qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
-            libqt6sql6-sqlite
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              build-essential cmake ninja-build python3 curl \
+              qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
+              libqt6sql6-sqlite && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Configure
         run: |
@@ -416,10 +446,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build python3 \
-            qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
-            libqt6sql6-sqlite
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              build-essential cmake ninja-build python3 \
+              qt6-base-dev qt6-networkauth-dev qt6-tools-dev qt6-tools-dev-tools \
+              libqt6sql6-sqlite && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Configure
         run: |
@@ -451,8 +487,14 @@ jobs:
       - name: Install validators
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            appstream desktop-file-utils
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends --fix-missing \
+              appstream desktop-file-utils && break
+            if [[ "$attempt" -eq 3 ]]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
 
       - name: Validate AppStream metadata
         run: appstreamcli validate --no-net packaging/io.github.gomodb.NutSync.metainfo.xml
